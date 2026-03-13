@@ -4,7 +4,6 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "prebuild": "pnpm approve-builds",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"
@@ -21,6 +20,9 @@
     "next": "16.1.6",
     "react": "19.2.3",
     "react-dom": "19.2.3"
+  },
+  "pnpm": {
+    "ignoredBuiltDependencies": ["puppeteer"]
   },
   "devDependencies": {
     "@types/node": "^20",
