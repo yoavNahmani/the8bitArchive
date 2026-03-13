@@ -1,36 +1,20 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# the8bitArchive
 
-## Getting Started
+this is a fan project for the YouTube channel "The8BitDrummer". For years, while Jeord has played countless songs, no one has made a total list of all of the songs in total, and when each one was played in the past, until now!
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Search** — Find songs by title, YouTube link, or the username who suggested them
+- **Leaderboard** — Top 10 most-suggested songs, most frequent suggesters, and busiest dates
+- **Song details** — Each entry shows who suggested it, when it was played, and a YouTube link
+- **Like system** — Users can like songs
+- **Pagination** — Results are paginated for easy browsing
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Tech Stack
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- [Next.js](https://nextjs.org/) (App Router) + TypeScript
+- [MongoDB](https://www.mongodb.com/) with Mongoose
+- [Material UI (MUI)](https://mui.com/) for the UI
+- Puppeteer + Cheerio for data scraping
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
