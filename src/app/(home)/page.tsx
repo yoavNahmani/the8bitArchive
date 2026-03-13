@@ -1,3 +1,5 @@
+export const dynamic = "force-dynamic";
+
 import Stack from "@mui/material/Stack";
 import Header from "@/components/Header";
 import PageContext from "@/components/PageContext";
