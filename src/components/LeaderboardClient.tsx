@@ -62,13 +62,15 @@ function LeaderboardRow({
   primary,
   secondary,
   count,
-  countLabel,
+  countPrefix,
+  countSuffix,
 }: {
   rank: number;
   primary: string;
   secondary?: string;
   count: number;
-  countLabel: string;
+  countPrefix?: string;
+  countSuffix: string;
 }) {
   return (
     <Stack
@@ -91,7 +93,11 @@ function LeaderboardRow({
         )}
       </Stack>
       <Chip
-        label={`${count} ${countLabel}`}
+        label={
+          countPrefix
+            ? `${countPrefix} ${count} ${countSuffix}`
+            : `${count} ${countSuffix}`
+        }
         size="small"
         sx={{ fontWeight: 700 }}
       />
@@ -106,8 +112,8 @@ export default function LeaderboardClient({ data }: { data: LeaderboardData }) {
     <Stack>
       <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
         <Tabs value={tab} onChange={(_e, v) => setTab(v)} centered>
-          <Tab label="Top Songs" sx={{ fontWeight: 600 }} />
-          <Tab label="Top Requesters" sx={{ fontWeight: 600 }} />
+          <Tab label="TOP SELECTED SONGS" sx={{ fontWeight: 600 }} />
+          <Tab label="TOP SONG SUGGESTORS" sx={{ fontWeight: 600 }} />
           <Tab label="Busiest Streams" sx={{ fontWeight: 600 }} />
         </Tabs>
       </Box>
@@ -121,7 +127,8 @@ export default function LeaderboardClient({ data }: { data: LeaderboardData }) {
               primary={s.name}
               secondary={s.link || undefined}
               count={s.count}
-              countLabel="plays"
+              countPrefix="played song request"
+              countSuffix="times"
             />
           ))}
         </Stack>
@@ -135,7 +142,8 @@ export default function LeaderboardClient({ data }: { data: LeaderboardData }) {
               rank={i}
               primary={u.user}
               count={u.count}
-              countLabel="requests"
+              countPrefix="played"
+              countSuffix="song requests"
             />
           ))}
         </Stack>
@@ -153,7 +161,7 @@ export default function LeaderboardClient({ data }: { data: LeaderboardData }) {
                 day: "numeric",
               })}
               count={d.count}
-              countLabel="songs"
+              countSuffix="songs played"
             />
           ))}
         </Stack>

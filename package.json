@@ -21,16 +21,14 @@
     "react": "19.2.3",
     "react-dom": "19.2.3"
   },
-  "pnpm": {
-    "ignoredBuiltDependencies": ["puppeteer"]
-  },
   "devDependencies": {
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "eslint": "^9",
     "cheerio": "^1.2.0",
+    "eslint": "^9",
     "eslint-config-next": "16.1.6",
+    "prettier": "^3.8.1",
     "puppeteer": "^24.39.0",
     "typescript": "^5"
   }

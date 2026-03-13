@@ -29,6 +29,7 @@ export default function SearchBar({
   return (
     <Stack gap={1.5} px={8}>
       <TextField
+        id="song-search"
         fullWidth
         placeholder={
           mode === "name"

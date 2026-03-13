@@ -6,6 +6,7 @@ import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
 import IconButton from "@mui/material/IconButton";
 import Typography from "@mui/material/Typography";
 import Stack from "@mui/material/Stack";
+import { apiClient } from "@/lib/apiClient";
 
 const STORAGE_KEY = "site_last_liked";
 const MS_24H = 24 * 60 * 60 * 1000;
@@ -20,18 +21,14 @@ export default function LikeButton() {
       setLiked(true);
     }
 
-    fetch("/api/likes")
-      .then((r) => r.json())
-      .then((data) => setCount(data.count));
+    apiClient.getLikes().then(setCount);
   }, []);
 
   const handleLike = async () => {
     if (liked) return;
     setLiked(true);
     localStorage.setItem(STORAGE_KEY, Date.now().toString());
-    const res = await fetch("/api/likes", { method: "POST" });
-    const data = await res.json();
-    setCount(data.count);
+    setCount(await apiClient.incrementLikes());
   };
 
   return (

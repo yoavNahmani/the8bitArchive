@@ -1,19 +1,10 @@
 import { NextResponse } from "next/server";
-import { connectDB } from "@/lib/db";
-import SiteLike from "@/models/SiteLike";
+import { getLikes, incrementLikes } from "@/lib/queries";
 
 export async function GET() {
-  await connectDB();
-  const doc = await SiteLike.findOne();
-  return NextResponse.json({ count: doc?.count ?? 0 });
+  return NextResponse.json({ count: await getLikes() });
 }
 
 export async function POST() {
-  await connectDB();
-  const doc = await SiteLike.findOneAndUpdate(
-    {},
-    { $inc: { count: 1 } },
-    { upsert: true, returnDocument: "after" },
-  );
-  return NextResponse.json({ count: doc.count });
+  return NextResponse.json({ count: await incrementLikes() });
 }
