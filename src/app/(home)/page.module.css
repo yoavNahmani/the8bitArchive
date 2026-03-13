@@ -1,7 +1,4 @@
 .page {
-  --background: #fafafa;
-  --foreground: #fff;
-
   --text-primary: #000;
   --text-secondary: #666;
 
@@ -14,19 +11,6 @@
   align-items: center;
   justify-content: center;
   font-family: var(--font-geist-sans);
-  background-color: var(--background);
-}
-
-.main {
-  display: flex;
-  min-height: 100vh;
-  width: 100%;
-  max-width: 800px;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: space-between;
-  background-color: var(--foreground);
-  padding: 120px 60px;
 }
 
 .intro {
@@ -128,11 +112,8 @@ a.secondary {
   }
 
   .page {
-    --background: #000;
-    --foreground: #000;
-
-    --text-primary: #ededed;
-    --text-secondary: #999;
+    --text-primary: #000000;
+    --text-secondary: #474747;
 
     --button-primary-hover: #ccc;
     --button-secondary-hover: #1a1a1a;

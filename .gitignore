@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# internal tools — not for production
+/src/app/api/scrape
+
+# claude code local settings
+.claude/
