@@ -6,6 +6,7 @@ import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import SearchBar, { SearchMode } from "./SearchBar";
 import SongDetail from "./SongDetail";
+import { apiClient } from "@/lib/apiClient";
 
 export interface SongItem {
   id: string;
@@ -34,26 +35,16 @@ export default function CoverListClient() {
 
   React.useEffect(() => {
     setLoading(true);
-    const params = new URLSearchParams({
-      query: debouncedQuery,
-      mode: searchMode,
-      page: String(page),
-      limit: String(PAGE_SIZE),
-    });
-    fetch(`/api/data?${params}`)
-      .then((r) => r.json())
-      .then((data) => {
-        setSongs(
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          (data.songs ?? []).map((s: any) => ({
-            id: s._id,
-            name: s.name,
-            link: s.link ?? "",
-            datePlayed: s.datePlayed,
-            suggestedBy: s.suggestedBy ?? [],
-          })),
-        );
-        setTotal(data.total ?? 0);
+    apiClient
+      .getSongs({
+        query: debouncedQuery,
+        mode: searchMode,
+        page,
+        limit: PAGE_SIZE,
+      })
+      .then(({ songs, total }) => {
+        setSongs(songs);
+        setTotal(total);
         setLoading(false);
       });
   }, [debouncedQuery, searchMode, page]);

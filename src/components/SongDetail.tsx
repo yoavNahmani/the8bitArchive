@@ -7,11 +7,7 @@ import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import CloseIcon from "@mui/icons-material/Close";
 import type { SongItem } from "./CoverListClient";
-
-interface PlayEntry {
-  datePlayed: string;
-  suggestedBy: string[];
-}
+import { apiClient, type PlayEntry } from "@/lib/apiClient";
 
 interface SongDetailProps {
   song: SongItem;
@@ -33,12 +29,10 @@ export default function SongDetail({ song, onClose }: SongDetailProps) {
 
   React.useEffect(() => {
     setLoading(true);
-    fetch(`/api/songs/${encodeURIComponent(song.name)}`)
-      .then((r) => r.json())
-      .then((data) => {
-        setEntries(data.entries ?? []);
-        setLoading(false);
-      });
+    apiClient.getSongEntries(song.name).then((entries) => {
+      setEntries(entries);
+      setLoading(false);
+    });
   }, [song.name]);
 
   const embedUrl = getEmbedUrl(song.link);
