@@ -4,6 +4,7 @@ import React from "react";
 import Pagination from "@mui/material/Pagination";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
+import useMediaQuery from "@mui/material/useMediaQuery";
 import SearchBar, { SearchMode } from "./SearchBar";
 import SongDetail from "./SongDetail";
 import { apiClient } from "@/lib/apiClient";
@@ -49,6 +50,7 @@ export default function CoverListClient() {
       });
   }, [debouncedQuery, searchMode, page]);
 
+  const isMobile = useMediaQuery("(max-width:600px)");
   const pageCount = Math.ceil(total / PAGE_SIZE);
 
   const handleSearch = (value: string) => {
@@ -79,7 +81,7 @@ export default function CoverListClient() {
       />
 
       <Stack direction="row" alignItems="flex-start">
-        {selectedSong && (
+        {!isMobile && selectedSong && (
           <SongDetail
             song={selectedSong}
             onClose={() => setSelectedSong(null)}
@@ -97,14 +99,14 @@ export default function CoverListClient() {
           ) : (
             <Stack sx={{ opacity: loading ? 0.5 : 1, transition: "opacity 0.2s" }}>
               {songs.map((song) => (
+                <Stack key={song.id}>
                 <Stack
-                  key={song.id}
                   direction="row"
                   justifyContent="space-between"
                   alignItems="center"
                   paddingX={2}
                   paddingY={1}
-                  onClick={() => setSelectedSong(song)}
+                  onClick={() => setSelectedSong(selectedSong?.id === song.id ? null : song)}
                   sx={{
                     cursor: "pointer",
                     borderLeft: "3px solid transparent",
@@ -118,40 +120,53 @@ export default function CoverListClient() {
                     },
                   }}
                 >
-                  <Stack
-                    direction="row"
-                    alignItems="baseline"
-                    gap={1.5}
-                    minWidth={0}
-                  >
-                    <Typography fontWeight={500} noWrap>
+                  <Stack minWidth={0} direction="column">
+                    <Typography
+                      fontWeight={500}
+                      sx={{ fontSize: { xs: "1.1rem", sm: "1rem" } }}
+                    >
                       {song.name}
                     </Typography>
-                    {song.link && (
-                      <Typography
-                        component="a"
-                        href={song.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        variant="caption"
-                        onClick={(e) => e.stopPropagation()}
-                      >
-                        {song.link}
-                      </Typography>
-                    )}
-                    {song.suggestedBy.length > 0 && (
-                      <Typography
-                        variant="caption"
-                        sx={{ fontSize: "0.65rem" }}
-                        noWrap
-                      >
-                        {song.suggestedBy.join(", ")}
-                      </Typography>
-                    )}
+                    <Stack
+                      direction="row"
+                      alignItems="baseline"
+                      gap={1.5}
+                      minWidth={0}
+                    >
+                      {song.link && (
+                        <Typography
+                          component="a"
+                          href={song.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          variant="caption"
+                          noWrap
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          {song.link}
+                        </Typography>
+                      )}
+                      {song.suggestedBy.length > 0 && (
+                        <Typography
+                          variant="caption"
+                          sx={{ fontSize: "0.65rem" }}
+                          noWrap
+                        >
+                          {song.suggestedBy.join(", ")}
+                        </Typography>
+                      )}
+                    </Stack>
                   </Stack>
                   <Typography variant="body2" sx={{ flexShrink: 0, ml: 2 }}>
                     {new Date(song.datePlayed).toLocaleDateString()}
                   </Typography>
+                </Stack>
+                {isMobile && selectedSong?.id === song.id && (
+                  <SongDetail
+                    song={selectedSong}
+                    onClose={() => setSelectedSong(null)}
+                  />
+                )}
                 </Stack>
               ))}
             </Stack>

@@ -27,7 +27,7 @@ const LINKS = [
 
 const SocialLinks = () => {
   return (
-    <Stack direction="row" marginX="auto" paddingX={2} gap={2}>
+    <Stack direction="row" gap={2}>
       {LINKS.map(({ href, icon: Icon, label }) => (
         <IconButton key={label} component={Link} href={href} aria-label={label}>
           <Icon sx={{ fontSize: 36, color: "white" }} />

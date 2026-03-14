@@ -83,11 +83,11 @@ function LeaderboardRow({
     >
       <RankBadge rank={rank} />
       <Stack flex={1} minWidth={0}>
-        <Typography fontWeight={600} noWrap>
+        <Typography fontWeight={600} >
           {primary}
         </Typography>
         {secondary && (
-          <Typography variant="caption" color="text.secondary" noWrap>
+          <Typography variant="caption" color="text.secondary" >
             {secondary}
           </Typography>
         )}
@@ -111,7 +111,21 @@ export default function LeaderboardClient({ data }: { data: LeaderboardData }) {
   return (
     <Stack>
       <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
-        <Tabs value={tab} onChange={(_e, v) => setTab(v)} centered>
+        <Tabs
+          value={tab}
+          onChange={(_e, v) => setTab(v)}
+          centered
+          sx={{
+            "& .MuiTabs-flexContainer": {
+              flexWrap: { xs: "wrap", sm: "nowrap" },
+              flexDirection: { xs: "column", sm: "row" },
+              alignItems: { xs: "stretch", sm: "center" },
+            },
+            "& .MuiTabs-indicator": {
+              display: { xs: "none", sm: "block" },
+            },
+          }}
+        >
           <Tab label="TOP SELECTED SONGS" sx={{ fontWeight: 600 }} />
           <Tab label="TOP SONG SUGGESTORS" sx={{ fontWeight: 600 }} />
           <Tab label="Busiest Streams" sx={{ fontWeight: 600 }} />
@@ -143,7 +157,7 @@ export default function LeaderboardClient({ data }: { data: LeaderboardData }) {
               primary={u.user}
               count={u.count}
               countPrefix="played"
-              countSuffix="song requests"
+              countSuffix="songs"
             />
           ))}
         </Stack>

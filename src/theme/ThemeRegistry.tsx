@@ -17,6 +17,34 @@ const theme = createTheme({
         },
       },
     },
+    MuiToggleButtonGroup: {
+      styleOverrides: {
+        root: {
+          gap: "8px",
+          "& .MuiToggleButtonGroup-grouped": {
+            borderRadius: "4px !important",
+            border: "2px solid #0275d8 !important",
+          },
+        },
+      },
+    },
+    MuiToggleButton: {
+      styleOverrides: {
+        root: {
+          color: "#0275d8",
+          fontWeight: 700,
+          paddingLeft: "18px",
+          paddingRight: "18px",
+          "&.Mui-selected": {
+            backgroundColor: "#0275d8",
+            color: "white",
+            "&:hover": {
+              backgroundColor: "#025aa5",
+            },
+          },
+        },
+      },
+    }
   },
 });
 

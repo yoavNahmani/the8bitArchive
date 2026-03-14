@@ -11,8 +11,8 @@ export default function PageContext({
   return (
     <Stack bgcolor="#0275d8" color="white">
       <Container>
-        <Box textAlign="center" padding={6}>
-          <Typography variant="h1" fontSize={80}>
+        <Box textAlign="center" paddingY={6}>
+          <Typography variant="h1" fontSize="4.5rem">
             {title}
           </Typography>
           <p>{text}</p>

@@ -24,7 +24,22 @@ export default function MainMenuTabs({ tabs }: MainMenuTabsProps) {
   return (
     <>
       <Box paddingY={3} sx={{ borderBottom: 1, borderColor: "divider" }}>
-        <Tabs value={activeTab} centered onChange={handleChange}>
+        <Tabs
+          value={activeTab}
+          centered
+          onChange={handleChange}
+          orientation="horizontal"
+          sx={{
+            "& .MuiTabs-flexContainer": {
+              flexWrap: { xs: "wrap", sm: "nowrap" },
+              flexDirection: { xs: "column", sm: "row" },
+              alignItems: { xs: "stretch", sm: "center" },
+            },
+            "& .MuiTabs-indicator": {
+              display: { xs: "none", sm: "block" },
+            },
+          }}
+        >
           {tabs.map(({ label }, index) => (
             <Tab
               key={label}
@@ -37,6 +52,8 @@ export default function MainMenuTabs({ tabs }: MainMenuTabsProps) {
                 py: 2,
                 fontWeight: 600,
                 color: "black",
+                borderBottom: { xs: "1px solid", sm: "none" },
+                borderColor: { xs: "divider", sm: "transparent" },
               }}
             />
           ))}
