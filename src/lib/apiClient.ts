@@ -27,6 +27,8 @@ export const apiClient = {
         link: s.link ?? '',
         datePlayed: s.datePlayed,
         suggestedBy: s.suggestedBy ?? [],
+        availableHighlight: s.availableHighlight ?? false,
+        coverLink: s.coverLink ?? '',
       })),
       total: data.total ?? 0,
       lastScrapedDate: data.lastScrapedDate ?? null,
