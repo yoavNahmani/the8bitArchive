@@ -7,7 +7,7 @@ import ToggleButton from "@mui/material/ToggleButton";
 import ToggleButtonGroup from "@mui/material/ToggleButtonGroup";
 import SearchIcon from "@mui/icons-material/Search";
 
-export type SearchMode = "name" | "link" | "user";
+export type SearchMode = "name" | "link";
 
 interface SearchBarProps {
   value: string;
@@ -27,7 +27,7 @@ export default function SearchBar({
   };
 
   return (
-    <Stack gap={1.5} px={8}>
+    <Stack gap={1.5} px={4}>
       <TextField
         id="song-search"
         fullWidth
@@ -57,28 +57,11 @@ export default function SearchBar({
           },
         }}
       />
+      <Stack width="100%" alignItems="center">
       <ToggleButtonGroup
         value={mode}
         exclusive
         onChange={handleMode}
-        sx={{
-          alignSelf: "center",
-          gap: 1,
-          "& .MuiToggleButtonGroup-grouped": {
-            borderRadius: "4px !important",
-            border: "2px solid #0275d8 !important",
-          },
-          "& .MuiToggleButton-root": {
-            color: "#0275d8",
-            fontWeight: 700,
-            px: 3,
-          },
-          "& .MuiToggleButton-root.Mui-selected": {
-            bgcolor: "#0275d8",
-            color: "white",
-          },
-          "& .MuiToggleButton-root.Mui-selected:hover": { bgcolor: "#025aa5" },
-        }}
       >
         <ToggleButton value="name" aria-label="Search by names">
           Search by names
@@ -86,10 +69,8 @@ export default function SearchBar({
         <ToggleButton value="link" aria-label="Search by links">
           Search by links
         </ToggleButton>
-        <ToggleButton value="user" aria-label="Search by users">
-          Search by users
-        </ToggleButton>
       </ToggleButtonGroup>
+      </Stack>
     </Stack>
   );
 }

@@ -13,7 +13,7 @@ function FooterSection({
   children: React.ReactNode;
 }) {
   return (
-    <Stack flex={1} alignItems="center" spacing={1.5}>
+    <Stack flex={1} alignItems="center" paddingX={2} width="100%" spacing={1.5}>
       <Typography variant="subtitle1" fontWeight={700} color="white">
         {title}
       </Typography>
@@ -26,7 +26,7 @@ function FooterSection({
 export default function Footer() {
   return (
     <Stack sx={{ color: "white" }}>
-      <Box paddingY={6}>
+      <Box paddingY={2}>
         <Stack
           direction={{ xs: "column", sm: "row" }}
           spacing={4}

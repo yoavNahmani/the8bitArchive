@@ -5,6 +5,8 @@ export interface ISong {
   link: string;
   datePlayed: Date;
   suggestedBy: string[];
+  availableHighlight: boolean;
+  coverLink: string;
 }
 
 const SongSchema = new Schema<ISong>({
@@ -12,6 +14,8 @@ const SongSchema = new Schema<ISong>({
   link: { type: String, default: "" },
   datePlayed: { type: Date, required: true },
   suggestedBy: { type: [String], default: [] },
+  availableHighlight: { type: Boolean, default: false },
+  coverLink: { type: String, default: "" },
 });
 
 SongSchema.index({ name: 1 });

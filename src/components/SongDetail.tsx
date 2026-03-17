@@ -15,10 +15,15 @@ interface SongDetailProps {
 }
 
 const getEmbedUrl = (link: string) => {
+  if (!link) return null;
   try {
     const url = new URL(link);
     if (url.hostname === "youtu.be")
       return `https://www.youtube.com/embed${url.pathname}`;
+    if (url.hostname === "www.youtube.com" || url.hostname === "youtube.com") {
+      const v = url.searchParams.get("v");
+      if (v) return `https://www.youtube.com/embed/${v}`;
+    }
   } catch {}
   return null;
 };
@@ -35,7 +40,8 @@ export default function SongDetail({ song, onClose }: SongDetailProps) {
     });
   }, [song.name]);
 
-  const embedUrl = getEmbedUrl(song.link);
+  const originalEmbedUrl = getEmbedUrl(song.link);
+  const coverEmbedUrl = getEmbedUrl(song.coverLink);
 
   return (
     <Stack
@@ -50,19 +56,19 @@ export default function SongDetail({ song, onClose }: SongDetailProps) {
         </IconButton>
       </Stack>
 
-      {embedUrl && (
-        <Stack px={8}>
+      {originalEmbedUrl && (
+        <Stack px={8} mb={3}>
+          <Typography variant="h6" marginBottom={1} fontWeight={600}>
+            {song.name}
+          </Typography>
           <iframe
-            src={embedUrl}
+            src={originalEmbedUrl}
             width="100%"
             height="360"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen
             style={{ border: "none", display: "block" }}
           />
-          <Typography variant="h6" marginY={1} fontWeight={600}>
-            {song.name}
-          </Typography>
         </Stack>
       )}
 
@@ -98,6 +104,22 @@ export default function SongDetail({ song, onClose }: SongDetailProps) {
           )}
         </Paper>
       </Stack>
+
+      {coverEmbedUrl && (
+        <Stack px={8} pb={3}>
+          <Typography variant="h6" marginBottom={1} fontWeight={600}>
+            Cover
+          </Typography>
+          <iframe
+            src={coverEmbedUrl}
+            width="100%"
+            height="360"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowFullScreen
+            style={{ border: "none", display: "block" }}
+          />
+        </Stack>
+      )}
     </Stack>
   );
 }

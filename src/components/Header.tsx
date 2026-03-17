@@ -19,7 +19,7 @@ export default function Header() {
         justifyItems="center"
         alignItems="center"
         paddingX={16}
-        paddingY={8}
+        paddingY={6}
       >
         <SocialLinks />
         <Logo />
