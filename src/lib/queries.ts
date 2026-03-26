@@ -12,7 +12,7 @@ export async function getSongs(query: string, mode: string, page: number, limit:
   if (mode === "link") {
    filter = { link: normalizeYoutubeLink(query) };
   } else if (mode === "user") {
-   filter = { suggestedBy: { $regex: query, $options: "i" } };
+   filter = { suggestedBy: query };
   } else {
    filter = { name: { $regex: query, $options: "i" } };
   }
