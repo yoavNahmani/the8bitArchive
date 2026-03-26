@@ -1,5 +1,5 @@
 import axios from 'axios';
-import type { SongItem } from '@/components/CoverListClient';
+import Suggestion from '@/types/Suggestions';
 
 export interface PlayEntry {
   datePlayed: string;
@@ -7,7 +7,7 @@ export interface PlayEntry {
 }
 
 export interface SongsResult {
-  songs: SongItem[];
+  songs: Suggestion[];
   total: number;
   lastScrapedDate: string | null;
 }
@@ -21,7 +21,7 @@ export const apiClient = {
   }): Promise<SongsResult> => {
     const { data } = await axios.get('/api/data', { params });
     return {
-      songs: (data.songs ?? []).map((s: SongItem & { _id: string }) => ({
+      songs: (data.songs ?? []).map((s: Suggestion & { _id: string }) => ({
         id: s._id,
         name: s.name,
         link: s.link ?? '',
