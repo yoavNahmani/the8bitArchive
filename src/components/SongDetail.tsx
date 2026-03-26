@@ -8,12 +8,12 @@ import Stack from "@mui/material/Stack";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
 import CloseIcon from "@mui/icons-material/Close";
-import type { SongItem } from "./CoverListClient";
 import { apiClient, type PlayEntry } from "@/lib/apiClient";
 import { useAuthStore } from "@/store/authStore";
+import Suggestion from "@/types/Suggestions";
 
 interface SongDetailProps {
-  song: SongItem;
+  song: Suggestion;
   onClose: () => void;
   onRefresh?: () => void;
 }
