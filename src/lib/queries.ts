@@ -1,5 +1,5 @@
 import { connectDB } from "@/lib/db";
-import Song from "@/models/Song";
+import Suggestion from "@/models/Suggestion";
 import ScrapeState from "@/models/ScrapeState";
 import SiteLike from "@/models/SiteLike";
 import { normalizeYoutubeLink } from "@/lib/normalizeYoutubeLink";
@@ -14,17 +14,17 @@ export async function getSongs(query: string, mode: string, page: number, limit:
   } else if (mode === "user") {
    filter = { suggestedBy: query };
   } else {
-   filter = { name: { $regex: query, $options: "i" } };
+   filter = { name: { $regex: query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), $options: "i" } };
   }
  }
 
  const [songs, total, state] = await Promise.all([
-  Song.find(filter)
+  Suggestion.find(filter)
    .sort({ datePlayed: -1 })
    .skip((page - 1) * limit)
    .limit(limit)
    .lean(),
-  Song.countDocuments(filter),
+  Suggestion.countDocuments(filter),
   ScrapeState.findOne(),
  ]);
 
@@ -39,7 +39,7 @@ export async function getSongs(query: string, mode: string, page: number, limit:
 
 export async function getSongEntries(name: string) {
  await connectDB();
- const entries = await Song.find({ name }).sort({ datePlayed: -1 }).lean();
+ const entries = await Suggestion.find({ name }).sort({ datePlayed: -1 }).lean();
  return entries.map((e) => ({
   datePlayed: e.datePlayed.toISOString(),
   suggestedBy: e.suggestedBy ?? [],

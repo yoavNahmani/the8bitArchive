@@ -16,5 +16,3 @@ this is a fan project for the YouTube channel "The8BitDrummer". For years, while
 - [MongoDB](https://www.mongodb.com/) with Mongoose
 - [Material UI (MUI)](https://mui.com/) for the UI
 - Puppeteer + Cheerio for data scraping
-
-
