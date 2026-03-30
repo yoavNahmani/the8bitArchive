@@ -1,20 +1,20 @@
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/adminAuth";
-import Song from "@/models/Song";
+import Suggestion from "@/models/Suggestion";
 
 export async function POST(req: NextRequest) {
-  const guard = await requireAdmin();
-  if (!guard.ok) return guard.response;
+ const guard = await requireAdmin();
+ if (!guard.ok) return guard.response;
 
-  const { songId, coverLink } = await req.json();
-  if (!songId) {
-    return NextResponse.json({ error: "Missing songId" }, { status: 400 });
-  }
+ const { songId, coverLink } = await req.json();
+ if (!songId) {
+  return NextResponse.json({ error: "Missing songId" }, { status: 400 });
+ }
 
-  await Song.findByIdAndUpdate(songId, {
-    coverLink: coverLink ?? "",
-    availableHighlight: !!coverLink,
-  });
+ await Suggestion.findByIdAndUpdate(songId, {
+  coverLink: coverLink ?? "",
+  availableHighlight: !!coverLink,
+ });
 
-  return NextResponse.json({ ok: true });
+ return NextResponse.json({ ok: true });
 }

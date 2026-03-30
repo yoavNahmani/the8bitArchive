@@ -14,7 +14,7 @@ import { apiClient } from "@/lib/apiClient";
 import { useAuthStore } from "@/store/authStore";
 import { useUIStore } from "@/store/uiStore";
 import { Container } from "@mui/material";
-import Suggestion from "@/types/Suggestions";
+import { Suggestion } from "@/models/Suggestion";
 
 const PAGE_SIZE = 30;
 
@@ -75,7 +75,7 @@ export default function CoverListClient() {
     setSongs(songs);
     setTotal(total);
     setIsLoading(false);
-    setSelectedSong((prev) => prev ? (songs.find((s) => s.id === prev.id) ?? prev) : null);
+    setSelectedSong((prev) => (prev ? (songs.find((s) => s.id === prev.id) ?? prev) : null));
    });
  }, [effectiveQuery, effectiveMode, page, refreshKey]);
 
@@ -92,7 +92,9 @@ export default function CoverListClient() {
     <SearchBar />
 
     <Stack direction="row" alignItems="flex-start">
-     {!isMobile && selectedSong && <SongDetail song={selectedSong} onClose={() => setSelectedSong(null)} onRefresh={handleRefresh} />}
+     {!isMobile && selectedSong && (
+      <SongDetail song={selectedSong} onClose={() => setSelectedSong(null)} onRefresh={handleRefresh} />
+     )}
 
      <Stack flex={1} spacing={0} minWidth={0}>
       <Typography variant="caption" color="text.secondary" px={2} pb={1}>
@@ -150,7 +152,7 @@ export default function CoverListClient() {
            </Stack>
            <Stack direction="row" alignItems="center" gap={1}>
             {song.availableHighlight && <OndemandVideoIcon sx={{ color: "error.main" }} />}
-            <Typography>{new Date(song.datePlayed).toLocaleDateString()}</Typography>
+            <Typography>{new Date(song.datePlayed).toLocaleDateString(undefined, { timeZone: "UTC" })}</Typography>
            </Stack>
           </Stack>
           {isMobile && selectedSong?.id === song.id && (

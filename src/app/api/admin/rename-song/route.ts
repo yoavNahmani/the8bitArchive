@@ -1,17 +1,17 @@
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/adminAuth";
-import Song from "@/models/Song";
+import Suggestion from "@/models/Suggestion";
 
 export async function PUT(req: NextRequest) {
-  const guard = await requireAdmin();
-  if (!guard.ok) return guard.response;
+ const guard = await requireAdmin();
+ if (!guard.ok) return guard.response;
 
-  const { songId, newName } = await req.json();
-  if (!songId || !newName) {
-    return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
-  }
+ const { songId, newName } = await req.json();
+ if (!songId || !newName) {
+  return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
+ }
 
-  await Song.findByIdAndUpdate(songId, { $set: { name: newName.trim() } });
+ await Suggestion.findByIdAndUpdate(songId, { $set: { name: newName.trim() } });
 
-  return NextResponse.json({ ok: true });
+ return NextResponse.json({ ok: true });
 }

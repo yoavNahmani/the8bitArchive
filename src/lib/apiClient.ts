@@ -1,52 +1,47 @@
-import axios from 'axios';
-import Suggestion from '@/types/Suggestions';
+import axios from "axios";
+import { Suggestion } from "@/models/Suggestion";
 
 export interface PlayEntry {
-  datePlayed: string;
-  suggestedBy: string[];
+ datePlayed: string;
+ suggestedBy: string[];
 }
 
 export interface SongsResult {
-  songs: Suggestion[];
-  total: number;
-  lastScrapedDate: string | null;
+ songs: Suggestion[];
+ total: number;
+ lastScrapedDate: string | null;
 }
 
 export const apiClient = {
-  getSongs: async (params: {
-    query: string;
-    mode: string;
-    page: number;
-    limit: number;
-  }): Promise<SongsResult> => {
-    const { data } = await axios.get('/api/data', { params });
-    return {
-      songs: (data.songs ?? []).map((s: Suggestion & { _id: string }) => ({
-        id: s._id,
-        name: s.name,
-        link: s.link ?? '',
-        datePlayed: s.datePlayed,
-        suggestedBy: s.suggestedBy ?? [],
-        availableHighlight: s.availableHighlight ?? false,
-        coverLink: s.coverLink ?? '',
-      })),
-      total: data.total ?? 0,
-      lastScrapedDate: data.lastScrapedDate ?? null,
-    };
-  },
+ getSongs: async (params: { query: string; mode: string; page: number; limit: number }): Promise<SongsResult> => {
+  const { data } = await axios.get("/api/data", { params });
+  return {
+   songs: (data.songs ?? []).map((s: Suggestion & { _id: string }) => ({
+    id: s._id,
+    name: s.name,
+    link: s.link ?? "",
+    datePlayed: s.datePlayed,
+    suggestedBy: s.suggestedBy ?? [],
+    availableHighlight: s.availableHighlight ?? false,
+    coverLink: s.coverLink ?? "",
+   })),
+   total: data.total ?? 0,
+   lastScrapedDate: data.lastScrapedDate ?? null,
+  };
+ },
 
-  getSongEntries: async (name: string): Promise<PlayEntry[]> => {
-    const { data } = await axios.get(`/api/songs/${encodeURIComponent(name)}`);
-    return data.entries ?? [];
-  },
+ getSongEntries: async (name: string): Promise<PlayEntry[]> => {
+  const { data } = await axios.get(`/api/songs/${encodeURIComponent(name)}`);
+  return data.entries ?? [];
+ },
 
-  getLikes: async (): Promise<number> => {
-    const { data } = await axios.get('/api/likes');
-    return data.count;
-  },
+ getLikes: async (): Promise<number> => {
+  const { data } = await axios.get("/api/likes");
+  return data.count;
+ },
 
-  incrementLikes: async (): Promise<number> => {
-    const { data } = await axios.post('/api/likes');
-    return data.count;
-  },
+ incrementLikes: async (): Promise<number> => {
+  const { data } = await axios.post("/api/likes");
+  return data.count;
+ },
 };

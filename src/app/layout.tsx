@@ -3,22 +3,22 @@ import ThemeRegistry from "@/theme/ThemeRegistry";
 import AuthProvider from "@/components/AuthProvider";
 
 export const metadata: Metadata = {
-  title: "the8bitArchive",
-  description: "The8BitDrummer fan project",
+ title: "the8bitArchive",
+ description: "The8BitDrummer fan project",
 };
 
 export default function RootLayout({
-  children,
+ children,
 }: Readonly<{
-  children: React.ReactNode;
+ children: React.ReactNode;
 }>) {
-  return (
-    <html lang="en">
-      <body>
-        <AuthProvider>
-          <ThemeRegistry>{children}</ThemeRegistry>
-        </AuthProvider>
-      </body>
-    </html>
-  );
+ return (
+  <html lang="en">
+   <body>
+    <AuthProvider>
+     <ThemeRegistry>{children}</ThemeRegistry>
+    </AuthProvider>
+   </body>
+  </html>
+ );
 }
