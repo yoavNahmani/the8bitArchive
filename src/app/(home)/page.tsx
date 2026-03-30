@@ -12,10 +12,7 @@ export default function Home() {
    <Header />
    <PageContext
     title="Suggestion Master Search"
-    text="this website is still in beta, what you can currently see here is
-              2 things. you have the list for every song Suggestion ever made
-              inside of one search bar. and also, a list containing the top most
-              suggested songs throughout the history of the channel"
+    text="Browse every song suggestion ever made on The8BitDrummer's streams. Use the search bar to find songs by name, or switch modes to search by YouTube link for an exact match. Log in with Twitch or YouTube to search your own suggestions. Click any entry to see its full play history and an embedded video. A red video icon next to a song means a stream highlight is available — click the entry to watch it."
    />
    <Stack bgcolor="background.paper">
     <CoverListClient />
