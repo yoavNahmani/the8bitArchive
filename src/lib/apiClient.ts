@@ -1,4 +1,3 @@
-import axios from "axios";
 import { Suggestion } from "@/models/Suggestion";
 
 export interface PlayEntry {
@@ -14,7 +13,14 @@ export interface SongsResult {
 
 export const apiClient = {
  getSongs: async (params: { query: string; mode: string; page: number; limit: number }): Promise<SongsResult> => {
-  const { data } = await axios.get("/api/data", { params });
+  const searchParams = new URLSearchParams({
+   query: params.query,
+   mode: params.mode,
+   page: String(params.page),
+   limit: String(params.limit),
+  });
+  const res = await fetch(`/api/data?${searchParams}`);
+  const data = await res.json();
   return {
    songs: (data.songs ?? []).map((s: Suggestion & { _id: string }) => ({
     id: s._id,
@@ -31,17 +37,20 @@ export const apiClient = {
  },
 
  getSongEntries: async (name: string): Promise<PlayEntry[]> => {
-  const { data } = await axios.get(`/api/songs/${encodeURIComponent(name)}`);
+  const res = await fetch(`/api/songs/${encodeURIComponent(name)}`);
+  const data = await res.json();
   return data.entries ?? [];
  },
 
  getLikes: async (): Promise<number> => {
-  const { data } = await axios.get("/api/likes");
+  const res = await fetch("/api/likes");
+  const data = await res.json();
   return data.count;
  },
 
  incrementLikes: async (): Promise<number> => {
-  const { data } = await axios.post("/api/likes");
+  const res = await fetch("/api/likes", { method: "POST" });
+  const data = await res.json();
   return data.count;
  },
 };
