@@ -26,6 +26,9 @@ importers:
       '@mui/material-nextjs':
         specifier: ^7.3.9
         version: 7.3.9(@emotion/cache@11.14.0)(@emotion/react@11.14.0(@types/react@19.2.14)(react@19.2.4))(@types/react@19.2.14)(next@16.2.3(react-dom@19.2.4(react@19.2.4))(react@19.2.4))(react@19.2.4)
+      cheerio:
+        specifier: ^1.2.0
+        version: 1.2.0
       formik:
         specifier: ^2.4.9
         version: 2.4.9(@types/react@19.2.14)(react@19.2.4)
@@ -38,6 +41,9 @@ importers:
       next-auth:
         specifier: 5.0.0-beta.30
         version: 5.0.0-beta.30(next@16.2.3(react-dom@19.2.4(react@19.2.4))(react@19.2.4))(react@19.2.4)
+      puppeteer:
+        specifier: ^24.39.0
+        version: 24.39.0(typescript@5.9.3)
       react:
         specifier: 19.2.4
         version: 19.2.4
@@ -60,18 +66,12 @@ importers:
       '@types/react-dom':
         specifier: 19.2.3
         version: 19.2.3(@types/react@19.2.14)
-      cheerio:
-        specifier: ^1.2.0
-        version: 1.2.0
       eslint:
         specifier: ^9
         version: 9.39.4
       prettier:
         specifier: ^3.8.1
         version: 3.8.1
-      puppeteer:
-        specifier: ^24.39.0
-        version: 24.39.0(typescript@5.9.3)
       typescript:
         specifier: ^5
         version: 5.9.3

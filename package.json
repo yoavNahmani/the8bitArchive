@@ -22,16 +22,16 @@
   "react": "19.2.4",
   "react-dom": "19.2.4",
   "yup": "^1.7.1",
-  "zustand": "^5.0.12"
+  "zustand": "^5.0.12",
+  "cheerio": "^1.2.0",
+  "puppeteer": "^24.39.0"
  },
  "devDependencies": {
   "@types/node": "^20",
   "@types/react": "19.2.14",
   "@types/react-dom": "19.2.3",
-  "cheerio": "^1.2.0",
   "eslint": "^9",
   "prettier": "^3.8.1",
-  "puppeteer": "^24.39.0",
   "typescript": "^5"
  },
  "overrides": {
