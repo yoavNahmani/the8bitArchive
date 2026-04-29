@@ -1,0 +1,105 @@
+{
+ "HomePage": {
+  "title": "サジェストマスター検索",
+  "description": "The8BitDrummerのストリームでリクエストされたすべての楽曲を検索できます。曲名での検索やYouTubeのURLでの完全一致検索も可能です。TwitchまたはYouTubeでログインすると、自分のリクエストを絞り込めます。各エントリーをクリックすると、演奏履歴と埋め込み動画が表示されます。赤い動画アイコンはストリームのハイライトがあることを示しています。"
+ },
+ "Search": {
+  "viewSuggestions": "あなたのリクエストを見る",
+  "placeholderName": "曲名で検索…",
+  "placeholderLink": "YouTubeのURLを貼り付けて完全一致検索…",
+  "admin": "管理者",
+  "byName": "曲名で検索",
+  "byLink": "リンクで検索",
+  "mySuggestions": "自分のリクエスト",
+  "disconnect": "ログアウト",
+  "loading": "読み込み中…",
+  "results": "{count}件の結果",
+  "noSongs": "楽曲が見つかりませんでした。"
+ },
+ "SongDetail": {
+  "loading": "読み込み中...",
+  "playedCount": "{count}回演奏されました",
+  "suggestedBy": "{date}のストリームで{names}がリクエスト",
+  "playedAt": "{date}のストリームで演奏",
+  "cover": "カバー",
+  "renameSong": "楽曲名を変更",
+  "songNameLabel": "楽曲名",
+  "saving": "保存中…",
+  "rename": "変更",
+  "renamed": "変更しました。",
+  "renameFailed": "変更に失敗しました。",
+  "setHighlight": "ハイライトを設定",
+  "youtubeLabel": "YouTubeリンク（通常またはembed）",
+  "save": "保存",
+  "saved": "保存しました。",
+  "saveFailed": "保存に失敗しました。"
+ },
+ "LikeButton": {
+  "likes": "{count}いいね"
+ },
+ "Nav": {
+  "home": "ホーム",
+  "credits": "クレジット"
+ },
+ "Footer": {
+  "about": "サイトについて",
+  "creditsButton": "クレジット",
+  "language": "言語",
+  "community": "コミュニティ",
+  "websiteCreator": "サイト制作者",
+  "rateTheSite": "サイトを評価する",
+  "rateText": "アーカイブを楽しんでいますか？ハートを押してBANJOに感謝を伝えましょう 🥲",
+  "submitTicket": "問い合わせを送る"
+ },
+ "TicketForm": {
+  "dialogTitle": "問い合わせを送る",
+  "submittingAs": "{username} として送信",
+  "anonymous": "匿名",
+  "bug": "バグ報告",
+  "suggestion": "提案・要望",
+  "timestamp": "タイムスタンプのリクエスト",
+  "question": "一般的な質問",
+  "other": "その他",
+  "placeholder": "内容を記入してください...",
+  "cancel": "キャンセル",
+  "submit": "送信",
+  "sending": "送信中...",
+  "successMessage": "送信しました。ありがとうございます！",
+  "errorMessage": "エラーが発生しました。もう一度お試しください。"
+ },
+ "CookieConsent": {
+  "message": "このサイトでは、言語設定およびログイン機能のためにCookieを使用しています。",
+  "accept": "同意する",
+  "decline": "拒否する",
+  "disabledTooltip": "この機能を使用するにはCookieに同意してください"
+ },
+ "Privacy": {
+  "title": "プライバシーポリシー",
+  "lastUpdated": "最終更新：2026年4月",
+  "overviewTitle": "概要",
+  "overviewText": "the8bitArchiveは、非営利のファンメイドプロジェクトです。このサイトが収集するデータ、および収集しないデータについて、透明性を持ってお伝えします。",
+  "cookiesTitle": "CookieおよびローカルストレージLocal Storage",
+  "cookiesText": "このサイトでは、以下のデータをブラウザに保存します：",
+  "cookieLocale": "言語設定（NEXT_LOCALE Cookie）— 選択した言語を次回訪問時にも記憶します。",
+  "cookieConsent": "Cookie同意の選択（cookie-consent、localStorageに保存）— バナーが再表示されないよう、同意または拒否の選択を記憶します。",
+  "cookieSession": "認証セッション（NextAuthによって設定）— ログインを選択した場合にのみ作成されます。ログイン状態を維持するための安全なトークンが含まれます。",
+  "dataTitle": "収集するデータ",
+  "dataText": "TwitchまたはYouTubeでログインした場合、楽曲リクエストをアカウントに紐付けるため、公開されている表示名のみを保存します。メールアドレス、パスワード、その他の非公開プロフィール情報へのアクセスや保存は一切行いません。",
+  "archiveTitle": "アーカイブデータ",
+  "archiveText": "アーカイブ内の楽曲・リクエストデータは、the8bitdrummer.comで公開されている情報のみを使用しています。個人ユーザーのデータをアーカイブ目的で監視・収集・保存することは一切ありません。",
+  "noTrackingTitle": "トラッキング・分析なし",
+  "noTrackingText": "このサイトでは、アナリティクス、広告、サードパーティのトラッキングツールは一切使用していません。ユーザーデータの販売・共有・商業利用は行いません。",
+  "contactTitle": "お問い合わせ",
+  "contactText": "プライバシーポリシーに関するご質問は、Discordよりお気軽にご連絡ください："
+ },
+ "Credits": {
+  "title": "クレジットと連絡先",
+  "intro": "the8bitArchiveは、The8BitDrummerのコミュニティを中心に作られたファンプロジェクトです。",
+  "rolesTitle": "チーム",
+  "banjoRole": "BANJO — 開発者・管理者",
+  "banjoDesc": "私はフリーランスのウェブ開発者で、このサイトはずっと作りたいと思っていたプロジェクトです。みんなの役に立てたら嬉しいです。",
+  "thanksTitle": "スペシャルサンクス",
+  "fabzolute": "fabzolute — アーカイブデータを最新に保ってくれていること",
+  "wendy": "wendy — ウェブサイトのロゴ"
+ }
+}

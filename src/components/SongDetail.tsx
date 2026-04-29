@@ -8,6 +8,7 @@ import Stack from "@mui/material/Stack";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
 import CloseIcon from "@mui/icons-material/Close";
+import { useTranslations } from "next-intl";
 import { apiClient, type PlayEntry } from "@/lib/apiClient";
 import { useAuthStore } from "@/store/authStore";
 import { Suggestion } from "@/models/Suggestion";
@@ -20,9 +21,9 @@ interface SongDetailProps {
  onRefresh?: () => void;
 }
 
-
 export default function SongDetail({ song, onClose, onRefresh }: SongDetailProps) {
  const isAdmin = useAuthStore((s) => s.isAdmin);
+ const componentText = useTranslations("SongDetail");
  const [entries, setEntries] = React.useState<PlayEntry[]>([]);
  const [loading, setLoading] = React.useState(true);
  const [highlightInput, setHighlightInput] = React.useState(song.coverLink ?? "");
@@ -83,19 +84,24 @@ export default function SongDetail({ song, onClose, onRefresh }: SongDetailProps
     <Paper elevation={2} sx={{ bgcolor: "grey.300", px: 2, py: 1.5, borderRadius: 2 }}>
      {loading ? (
       <Typography variant="body2" color="text.secondary">
-       Loading...
+       {componentText("loading")}
       </Typography>
      ) : (
       <>
        <Typography variant="subtitle2" color="text.primary" gutterBottom fontWeight={700}>
-        Played {entries.length} time{entries.length !== 1 ? "s" : ""}
+        {componentText("playedCount", { count: entries.length })}
        </Typography>
        <Stack spacing={1}>
         {entries.map((e, i) => (
          <Typography key={i} variant="body2">
           {e.suggestedBy.length > 0
-           ? `Suggested by ${e.suggestedBy.join(", ")} at the ${new Date(e.datePlayed).toLocaleDateString(undefined, { timeZone: "UTC" })} stream`
-           : `Played at the ${new Date(e.datePlayed).toLocaleDateString(undefined, { timeZone: "UTC" })} stream`}
+           ? componentText("suggestedBy", {
+              names: e.suggestedBy.join(", "),
+              date: new Date(e.datePlayed).toLocaleDateString(undefined, { timeZone: "UTC" }),
+             })
+           : componentText("playedAt", {
+              date: new Date(e.datePlayed).toLocaleDateString(undefined, { timeZone: "UTC" }),
+             })}
          </Typography>
         ))}
        </Stack>
@@ -106,17 +112,12 @@ export default function SongDetail({ song, onClose, onRefresh }: SongDetailProps
 
    {isAdmin && (
     <Stack px={8} pb={3} gap={1}>
-     <Typography variant="h6" fontWeight={600}>
-      Rename Song
-     </Typography>
+     <Typography variant="h6" fontWeight={600}>{componentText("renameSong")}</Typography>
      <TextField
       size="small"
-      label="Song name"
+      label={componentText("songNameLabel")}
       value={nameInput}
-      onChange={(e) => {
-       setNameInput(e.target.value);
-       setRenameStatus("idle");
-      }}
+      onChange={(e) => { setNameInput(e.target.value); setRenameStatus("idle"); }}
       fullWidth
      />
      <Stack direction="row" alignItems="center" gap={1}>
@@ -126,60 +127,37 @@ export default function SongDetail({ song, onClose, onRefresh }: SongDetailProps
        onClick={handleRename}
        disabled={renameStatus === "saving" || !nameInput.trim() || nameInput.trim() === song.name}
       >
-       {renameStatus === "saving" ? "Saving…" : "Rename"}
+       {renameStatus === "saving" ? componentText("saving") : componentText("rename")}
       </Button>
-      {renameStatus === "saved" && (
-       <Typography variant="body2" color="success.main">
-        Renamed.
-       </Typography>
-      )}
-      {renameStatus === "error" && (
-       <Typography variant="body2" color="error">
-        Failed to rename.
-       </Typography>
-      )}
+      {renameStatus === "saved" && <Typography variant="body2" color="success.main">{componentText("renamed")}</Typography>}
+      {renameStatus === "error" && <Typography variant="body2" color="error">{componentText("renameFailed")}</Typography>}
      </Stack>
     </Stack>
    )}
 
    {isAdmin && (
     <Stack px={8} pb={3} gap={1}>
-     <Typography variant="h6" fontWeight={600}>
-      Set Highlight
-     </Typography>
+     <Typography variant="h6" fontWeight={600}>{componentText("setHighlight")}</Typography>
      <TextField
       size="small"
-      label="YouTube link (regular or embed)"
+      label={componentText("youtubeLabel")}
       value={highlightInput}
-      onChange={(e) => {
-       setHighlightInput(e.target.value);
-       setSaveStatus("idle");
-      }}
+      onChange={(e) => { setHighlightInput(e.target.value); setSaveStatus("idle"); }}
       fullWidth
      />
      <Stack direction="row" alignItems="center" gap={1}>
       <Button variant="contained" size="small" onClick={handleSaveHighlight} disabled={saveStatus === "saving"}>
-       {saveStatus === "saving" ? "Saving…" : "Save"}
+       {saveStatus === "saving" ? componentText("saving") : componentText("save")}
       </Button>
-      {saveStatus === "saved" && (
-       <Typography variant="body2" color="success.main">
-        Saved.
-       </Typography>
-      )}
-      {saveStatus === "error" && (
-       <Typography variant="body2" color="error">
-        Failed to save.
-       </Typography>
-      )}
+      {saveStatus === "saved" && <Typography variant="body2" color="success.main">{componentText("saved")}</Typography>}
+      {saveStatus === "error" && <Typography variant="body2" color="error">{componentText("saveFailed")}</Typography>}
      </Stack>
     </Stack>
    )}
 
    {coverEmbedUrl && (
     <Stack px={8} pb={3}>
-     <Typography variant="h6" marginBottom={1} fontWeight={600}>
-      Cover
-     </Typography>
+     <Typography variant="h6" marginBottom={1} fontWeight={600}>{componentText("cover")}</Typography>
      <iframe
       src={coverEmbedUrl}
       width="100%"

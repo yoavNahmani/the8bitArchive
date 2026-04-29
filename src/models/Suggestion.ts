@@ -2,7 +2,7 @@ import { model, models, Schema } from "mongoose";
 import * as Yup from "yup";
 
 // Matches: https://www.youtube.com/watch?v=ID, https://youtu.be/ID, https://www.youtube.com/embed/ID
-const youtubeUrlRegex =
+export const youtubeUrlRegex =
  /^https:\/\/(www\.youtube\.com\/(watch\?v=[\w-]{11}|embed\/[\w-]{11}|live\/[\w-]{11})|youtu\.be\/[\w-]{11})/;
 
 export const youtubeUrl = () => Yup.string().matches(youtubeUrlRegex, "Must be a valid YouTube URL");
