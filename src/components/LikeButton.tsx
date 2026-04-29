@@ -6,12 +6,14 @@ import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
 import IconButton from "@mui/material/IconButton";
 import Typography from "@mui/material/Typography";
 import Stack from "@mui/material/Stack";
+import { useTranslations } from "next-intl";
 import { apiClient } from "@/lib/apiClient";
 
 const STORAGE_KEY = "site_last_liked";
 const MS_24H = 24 * 60 * 60 * 1000;
 
 export default function LikeButton() {
+ const componentText = useTranslations("LikeButton");
  const [count, setCount] = React.useState<number | null>(null);
  const [liked, setLiked] = React.useState(false);
 
@@ -41,7 +43,7 @@ export default function LikeButton() {
     )}
    </IconButton>
    <Typography variant="caption" color="grey.400">
-    {count === null ? "..." : `${count} likes`}
+    {count === null ? "..." : componentText("likes", { count })}
    </Typography>
   </Stack>
  );
