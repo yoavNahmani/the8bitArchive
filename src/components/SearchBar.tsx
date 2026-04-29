@@ -5,10 +5,11 @@ import Stack from "@mui/material/Stack";
 import TextField from "@mui/material/TextField";
 import SearchIcon from "@mui/icons-material/Search";
 import Button from "@mui/material/Button";
+import Typography from "@mui/material/Typography";
 import SearchModeToggle from "./SearchModeToggle";
 import LoginButtons from "./LoginButtons";
 import { useAuthStore } from "@/store/authStore";
-import Typography from "@mui/material/Typography";
+import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useFormikContext } from "formik";
 
@@ -24,12 +25,13 @@ export default function SearchBar() {
  const username = useAuthStore((s) => s.username);
  const isAdmin = useAuthStore((s) => s.isAdmin);
  const router = useRouter();
+ const componentText = useTranslations("Search");
 
  return (
   <Stack gap={1.5}>
    {!username && (
     <Stack marginY={6} direction="column" gap={1}>
-     <Typography fontSize="3.5rem">view your suggestions</Typography>
+     <Typography fontSize="3.5rem">{componentText("viewSuggestions")}</Typography>
      <LoginButtons />
     </Stack>
    )}
@@ -38,7 +40,7 @@ export default function SearchBar() {
     <TextField
      id="song-search"
      fullWidth
-     placeholder={values.searchMode === "name" ? "Search by song name…" : "Paste a YouTube URL for exact match…"}
+     placeholder={values.searchMode === "name" ? componentText("placeholderName") : componentText("placeholderLink")}
      value={values.query}
      onChange={(e) => setFieldValue("query", e.target.value)}
      slotProps={{
@@ -65,7 +67,7 @@ export default function SearchBar() {
     <SearchModeToggle />
     {isAdmin && (
      <Button variant="outlined" onClick={() => router.push("/admin")}>
-      Admin
+      {componentText("admin")}
      </Button>
     )}
    </Stack>

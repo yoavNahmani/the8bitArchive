@@ -8,6 +8,7 @@ import useMediaQuery from "@mui/material/useMediaQuery";
 import OndemandVideoIcon from "@mui/icons-material/OndemandVideo";
 import { useSession } from "next-auth/react";
 import { useFormik, FormikProvider } from "formik";
+import { useTranslations } from "next-intl";
 import SearchBar, { type SearchValues } from "./SearchBar";
 import SongDetail from "./SongDetail";
 import { apiClient } from "@/lib/apiClient";
@@ -20,6 +21,7 @@ const PAGE_SIZE = 30;
 
 export default function CoverListClient() {
  const { data: session } = useSession();
+ const componentText = useTranslations("Search");
  const setUsername = useAuthStore((s) => s.setUsername);
  const setIsAdmin = useAuthStore((s) => s.setIsAdmin);
  const username = session?.user?.name ?? null;
@@ -98,11 +100,11 @@ export default function CoverListClient() {
 
      <Stack flex={1} spacing={0} minWidth={0}>
       <Typography variant="caption" color="text.secondary" px={2} pb={1}>
-       {isLoading ? "Loading…" : `${total} result${total !== 1 ? "s" : ""}`}
+       {isLoading ? componentText("loading") : componentText("results", { count: total })}
       </Typography>
       {!isLoading && songs.length === 0 ? (
        <Typography textAlign="center" width="100%" py={4}>
-        No songs found.
+        {componentText("noSongs")}
        </Typography>
       ) : (
        <Stack sx={{ opacity: isLoading ? 0.5 : 1, transition: "opacity 0.2s" }}>

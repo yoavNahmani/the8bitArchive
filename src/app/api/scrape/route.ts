@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import puppeteer from "puppeteer";
 import { connectDB } from "@/lib/db";
-import Suggestion from "@/models/Suggestion";
+import Suggestion, { youtubeUrlRegex } from "@/models/Suggestion";
 import ScrapeState from "@/models/ScrapeState";
 import { requireAdmin } from "@/lib/adminAuth";
 
@@ -82,7 +82,9 @@ async function runScrape(lastScrapedDate: Date | null): Promise<Date | null> {
       }
      }
 
-     const songsToInsert = Array.from(merged.values()).map((s) => ({ ...s, datePlayed }));
+     const songsToInsert = Array.from(merged.values())
+      .filter((s) => !s.link || youtubeUrlRegex.test(s.link))
+      .map((s) => ({ ...s, datePlayed }));
      if (songsToInsert.length > 0) {
       await Suggestion.insertMany(songsToInsert);
      }

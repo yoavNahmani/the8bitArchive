@@ -1,0 +1,105 @@
+{
+ "HomePage": {
+  "title": "Suggestion Master Search",
+  "description": "Browse every song suggestion ever made on The8BitDrummer's streams. Use the search bar to find songs by name, or switch modes to search by YouTube link for an exact match. Log in with Twitch or YouTube to search your own suggestions. Click any entry to see its full play history and an embedded video. A red video icon next to a song means a stream highlight is available — click the entry to watch it."
+ },
+ "Search": {
+  "viewSuggestions": "view your suggestions",
+  "placeholderName": "Search by song name…",
+  "placeholderLink": "Paste a YouTube URL for exact match…",
+  "admin": "Admin",
+  "byName": "Search by names",
+  "byLink": "Search by links",
+  "mySuggestions": "My Suggestions",
+  "disconnect": "Disconnect",
+  "loading": "Loading…",
+  "results": "{count, plural, one {{count} result} other {{count} results}}",
+  "noSongs": "No songs found."
+ },
+ "SongDetail": {
+  "loading": "Loading...",
+  "playedCount": "{count, plural, one {Played {count} time} other {Played {count} times}}",
+  "suggestedBy": "Suggested by {names} at the {date} stream",
+  "playedAt": "Played at the {date} stream",
+  "cover": "Cover",
+  "renameSong": "Rename Song",
+  "songNameLabel": "Song name",
+  "saving": "Saving…",
+  "rename": "Rename",
+  "renamed": "Renamed.",
+  "renameFailed": "Failed to rename.",
+  "setHighlight": "Set Highlight",
+  "youtubeLabel": "YouTube link (regular or embed)",
+  "save": "Save",
+  "saved": "Saved.",
+  "saveFailed": "Failed to save."
+ },
+ "LikeButton": {
+  "likes": "{count, plural, one {{count} like} other {{count} likes}}"
+ },
+ "Nav": {
+  "home": "Home",
+  "credits": "Credits"
+ },
+ "Footer": {
+  "about": "About",
+  "creditsButton": "Credits",
+  "language": "Language",
+  "community": "Community",
+  "websiteCreator": "Website Creator",
+  "rateTheSite": "Rate the Site",
+  "rateText": "Enjoying the archive? Press the heart to let BANJO know he did a good job 🥲",
+  "submitTicket": "Submit a Ticket"
+ },
+ "TicketForm": {
+  "dialogTitle": "Submit a Ticket",
+  "submittingAs": "as {username}",
+  "anonymous": "anonymous",
+  "bug": "Bug Report",
+  "suggestion": "Suggestion",
+  "timestamp": "Timestamp Request",
+  "question": "General Question",
+  "other": "Something Else",
+  "placeholder": "Describe your issue or request...",
+  "cancel": "Cancel",
+  "submit": "Submit",
+  "sending": "Sending...",
+  "successMessage": "Ticket submitted — thanks!",
+  "errorMessage": "Something went wrong. Please try again."
+ },
+ "CookieConsent": {
+  "message": "This site uses cookies for language preferences and authentication.",
+  "accept": "Accept",
+  "decline": "Decline",
+  "disabledTooltip": "Accept cookies to use this feature"
+ },
+ "Privacy": {
+  "title": "Privacy Policy",
+  "lastUpdated": "Last updated: April 2026",
+  "overviewTitle": "Overview",
+  "overviewText": "the8bitArchive is a fan-made, non-commercial project. We are committed to being transparent about what data this site does and does not collect.",
+  "cookiesTitle": "Cookies & Local Storage",
+  "cookiesText": "This site stores the following data in your browser:",
+  "cookieLocale": "Language preference (NEXT_LOCALE cookie) — remembers your selected language across visits.",
+  "cookieConsent": "Cookie consent decision (cookie-consent, stored in localStorage) — remembers whether you accepted or declined cookies so the banner does not reappear.",
+  "cookieSession": "Authentication session (set by NextAuth) — only created if you choose to log in. Contains a secure token to keep you signed in.",
+  "dataTitle": "Data We Collect",
+  "dataText": "If you log in with Twitch or YouTube, we store only your public display name to associate song suggestions with your account. No email address, password, or private profile information is ever accessed or stored.",
+  "archiveTitle": "Archive Data",
+  "archiveText": "All song and suggestion data in the archive is sourced exclusively from publicly available information on the8bitdrummer.com. No personal user data is monitored, scraped, or stored as part of the archive.",
+  "noTrackingTitle": "No Tracking or Analytics",
+  "noTrackingText": "This site does not use any analytics, advertising, or third-party tracking tools. We do not sell, share, or monetise any user data.",
+  "contactTitle": "Contact",
+  "contactText": "If you have any questions about this privacy policy, you can reach out via Discord:"
+ },
+ "Credits": {
+  "title": "Credits",
+  "intro": "the8bitArchive is a fan-made project made by BANJO for the The8BitDrummer's community.",
+  "rolesTitle": "Team",
+  "banjoRole": "BANJO — Developer & Maintainer",
+  "banjoDesc": "I'm a freelance web developer, and this is a project I've wanted to create for a long time. I hope people find this website helpful!",
+  "thanksTitle": "Special Thanks",
+  "fabzolute": "fabzolute — for keeping the archive data up-to-date",
+  "wendy": "wendy — for the website logo"
+ }
+}

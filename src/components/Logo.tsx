@@ -5,7 +5,7 @@ import Typography from "@mui/material/Typography";
 export default function Logo() {
  return (
   <Stack direction="column" alignItems="center" gap={2}>
-   <Image src="/logo2.png" alt="The8BitDrummer logo" width={190} height={190} />
+   <Image src="/logo.png" loading="eager" alt="The8BitDrummer logo" width={200} height={200} />
    <Typography variant="h4" textAlign="center" color="white" fontWeight="bold">
     The8BitDrummer Cover archive
    </Typography>
