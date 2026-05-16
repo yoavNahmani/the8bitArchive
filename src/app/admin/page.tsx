@@ -13,7 +13,6 @@ import Link from "next/link";
 
 export default function AdminPage() {
  const isAdmin = useAuthStore((s) => s.isAdmin);
- console.log(isAdmin);
  const router = useRouter();
 
  const [syncDate, setSyncDate] = React.useState("");
