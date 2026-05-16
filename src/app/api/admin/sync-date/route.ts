@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import puppeteer from "puppeteer";
+import chromium from "@sparticuz/chromium";
+import puppeteer from "puppeteer-core";
 import { requireAdmin } from "@/lib/adminAuth";
 import { connectDB } from "@/lib/db";
 import Suggestion from "@/models/Suggestion";
@@ -25,7 +26,14 @@ export async function POST(req: NextRequest) {
  const targetDay = parsed.getUTCDate();
 
  // Scrape the specific day
- const browser = await puppeteer.launch({ headless: true });
+ const browser = await puppeteer.launch({
+  args: chromium.args,
+  executablePath:
+   process.env.NODE_ENV === "development"
+    ? (process.env.CHROMIUM_EXECUTABLE_PATH ?? "/usr/bin/google-chrome-stable")
+    : await chromium.executablePath(),
+  headless: true,
+ });
  let scrapedSongs: { name: string; link: string; suggestedBy: string[] }[] = [];
 
  try {
