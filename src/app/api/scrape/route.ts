@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
-import chromium from "@sparticuz/chromium";
-import puppeteer from "puppeteer-core";
+import { launchBrowser } from "@/lib/browser";
 import { connectDB } from "@/lib/db";
 import Suggestion, { youtubeUrlRegex } from "@/models/Suggestion";
 import ScrapeState from "@/models/ScrapeState";
@@ -19,14 +18,7 @@ async function getStartDate(): Promise<Date | null> {
 }
 
 async function runScrape(lastScrapedDate: Date | null): Promise<Date | null> {
- const browser = await puppeteer.launch({
-  args: chromium.args,
-  executablePath:
-   process.env.NODE_ENV === "development"
-    ? (process.env.CHROMIUM_EXECUTABLE_PATH ?? "/usr/bin/google-chrome-stable")
-    : await chromium.executablePath(),
-  headless: true,
- });
+ const browser = await launchBrowser();
  let consecutiveEmptyMonths = 0;
  let latestDateSeen: Date | null = null;
 
